@@ -1,6 +1,22 @@
-x = 5
-y = 10
+name: Python Code Check
 
-print(f"x = {x}")
-print(f"sum = {x + y}")
-print(f"length = {len([1, 2, 3]}")
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check-python:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Python syntax
+        run: python -m compileall .
